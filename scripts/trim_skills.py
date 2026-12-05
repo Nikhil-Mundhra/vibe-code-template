@@ -34,6 +34,7 @@ PRESETS = {
         "humanizer",
         "github-issues",
         "edge-case-review",
+        "pqc-security-guardrails",
     ],
     "deep-learning": [
         "refactor",

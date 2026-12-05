@@ -1,6 +1,6 @@
 # vibe-code-template
 
-A universal, agentic repository template pre-configured with 39 battle-tested agent skills, disciplined engineering principles, and automated onboarding workflows.
+A universal, agentic repository template pre-configured with 40 battle-tested agent skills, disciplined engineering principles, and automated onboarding workflows.
 
 Designed for AI coding agents and engineers to rapidly initialize clean, high-velocity projects without starting from an empty directory.
 
@@ -105,6 +105,7 @@ python3 scripts/check_compliance.py --all
 | `macbook-cnn-training` | Deep Learning & Medical Computer Vision | Execution rules, DataLoader worker limits, and Unified Memory management for PyTorch on Apple Silicon. |
 | `master-data-and-entity-resolution` | Enterprise Data Engineering & Lakehouse | Guides agents through master data and entity resolution workflows and deduplication. |
 | `notebook-to-production-hardening` | Enterprise Data Engineering & Lakehouse | Guides agents through converting exploratory notebooks into production-ready data jobs. |
+| `pqc-security-guardrails` | Security & Cryptography | Post-Quantum Cryptography (FIPS 203/204/205), crypto-agility wrappers, CBOM, SAST/CI gates, and tiered everyday crypto hygiene. |
 | `python-data-engineering-and-pipeline-packaging` | Enterprise Data Engineering & Lakehouse | Guides agents through Python-based data engineering implementation, packaging, and CLI jobs. |
 | `python-scratchpad` | Core Quality & Refactoring | Isolated test scripts and execution scratchpad for fast Python validation. |
 | `quality-assurance` | Core Quality & Refactoring | Automatic quality control, testing patterns, and static analysis procedures. |
@@ -141,6 +142,7 @@ _No skills removed yet. Full suite intact._
 - **macOS Port Guard:** Port 5001 for backend servers (avoiding macOS AirPlay on port 5000); port 3000 for frontend servers.
 - **No Inline Terminal Python:** Never run `python3 -c "..."`. Write dedicated scratch script files.
 - **Verification First:** Run automated test suites before visual inspections; require zero errors and zero warnings before committing.
+- **Cryptographic Hygiene & PQC Readiness:** Keep crypto behind a central wrapper, ban broken algorithms (`MD5`, `SHA-1`, `3DES`), use `TEXT`/`BLOB` for keys/tokens/certs, and enforce full NIST PQC guardrails via `pqc-security-guardrails` for Tier 1/2 security-critical projects.
 
 ---
 

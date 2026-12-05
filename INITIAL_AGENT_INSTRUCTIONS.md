@@ -29,7 +29,7 @@ This document specifies the initial bootstrapping checklist for any AI coding ag
 
 ## 1. Project Classification & Skill Trimming
 
-Do not keep all 39 skills in a specialized project. Assess the goal and trim the suite immediately:
+Do not keep all 40 skills in a specialized project. Assess the goal and trim the suite immediately:
 
 1. **Classify Project Type:**
    - **`web-app`:** React, Next.js, Astro, Tailwind, UI components, API routes.
@@ -100,6 +100,7 @@ Follow these core principles from [AGENTS.md](AGENTS.md) throughout development:
 - **Port Discipline:** Use port 5001 for backend servers (avoiding macOS AirPlay port 5000) and port 3000 for frontend servers.
 - **No Inline Terminal Python:** Never run `python3 -c "..."`. Write dedicated scratch script files to disk.
 - **Verification First:** Ensure `npm test`, `pytest`, or build commands pass with 0 errors and 0 warnings before committing.
+- **Cryptographic Hygiene & PQC Readiness:** Always route crypto through a central wrapper, ban broken primitives (`MD5`, `SHA-1`, `3DES`), use `TEXT`/`BLOB` for keys/tokens/certs, and activate `pqc-security-guardrails` for regulated, defense, or long-lived high-security systems.
 
 ---
 

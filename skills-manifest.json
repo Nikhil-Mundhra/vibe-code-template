@@ -161,6 +161,12 @@
     "description": "Guides agents through converting exploratory notebooks into production-ready data jobs. Use when operationalizing notebooks from Databricks, Jupyter, or similar environments into tested, packaged, repeatable workflows.",
     "path": ".agents/skills/notebook-to-production-hardening"
   },
+  "pqc-security-guardrails": {
+    "name": "pqc-security-guardrails",
+    "category": "Security & Cryptography",
+    "description": "Post-Quantum Cryptography (FIPS 203/204/205), crypto-agility wrappers, CBOM, SAST/CI gates, and tiered everyday crypto hygiene.",
+    "path": ".agents/skills/pqc-security-guardrails"
+  },
   "python-data-engineering-and-pipeline-packaging": {
     "name": "python-data-engineering-and-pipeline-packaging",
     "category": "Enterprise Data Engineering & Lakehouse",

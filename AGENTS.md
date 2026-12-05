@@ -1,6 +1,6 @@
 # Global Agent Directives: Vibe Code Template
 
-Welcome to the **Vibe Code Template**. This repository serves as the universal springboard for building high-velocity, production-grade applications. It provides a curated suite of 39 battle-tested agent skills and foundational engineering directives.
+Welcome to the **Vibe Code Template**. This repository serves as the universal springboard for building high-velocity, production-grade applications. It provides a curated suite of 40 battle-tested agent skills and foundational engineering directives.
 
 > [!IMPORTANT]
 > ### STOP AND READ FIRST: Core Invariants
@@ -190,5 +190,25 @@ Agents often fail by working sideways: bikeshedding peripheral files, refactorin
   npm test # or pytest
   ```
 - If compliance checks fail, fix violations immediately before committing or responding to the user.
+
+---
+
+## 9. Cryptographic Hygiene & Post-Quantum Readiness
+
+Every new project should follow three universal cryptographic guardrails by default:
+- **Crypto-Agility:** Route all cryptographic calls through a single internal `crypto` wrapper configured centrally so algorithms can be swapped without rewriting business logic.
+- **Standard Hygiene:** Ban broken algorithms (`MD5`, `SHA-1`, `3DES`, custom crypto) and default to `AES-256-GCM` (or `ChaCha20-Poly1305`) and `SHA-256`/`SHA-384` (with `HKDF`/`Argon2id` for key derivation and passwords).
+- **Room for Larger Keys:** Avoid tight `VARCHAR(255)` database limits or small fixed buffers on columns and headers storing keys, tokens, or certificates; use `TEXT`/`BLOB` so future PQC upgrades do not require breaking schema migrations.
+
+### Tiered Post-Quantum Cryptography (PQC) Strictness
+
+| Tier | Who It Applies To | Enforcement Level |
+| :--- | :--- | :--- |
+| **Strictly Required (Now / Near-Term)** | Government agencies, defense contractors, critical infrastructure, and B2B vendors selling to them (CNSA 2.0 / NIST IR 8547 / CISA). | Full PQC enforcement via the `pqc-security-guardrails` skill. |
+| **High-Priority Best Practice** | Fintech, healthcare, legal tech, encrypted messaging, VPNs, identity/PKI, and long-lived IoT/firmware facing "harvest now, decrypt later" risk. | Full PQC enforcement via the `pqc-security-guardrails` skill. |
+| **Everyday Software (Lighter Version)** | Standard SaaS, consumer apps, e-commerce, internal tools, and early-stage MVPs. | Apply the 3 universal guardrails above; skip heavy CBOM scanners, custom PQC handshake tests, and hard bans on classical JWTs (`ES256`/`EdDSA`). |
+
+For Tier 1 and Tier 2 projects, consult `.agents/skills/pqc-security-guardrails/SKILL.md` for full NIST FIPS 203/204/205 (`ML-KEM-768`, `ML-DSA-65`, `SLH-DSA`), CycloneDX `cbom.json`, SAST/Semgrep gates, CI enforcement, and payload/handshake testing requirements.
+
 
 
